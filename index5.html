@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshBasket - Order Fruits & Vegetables</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f6fff8;
+    }
+
+    header {
+      background-color: #2a9d8f;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1350&q=80') center/cover;
+      height: 380px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 45px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #e9c46a;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hero button:hover {
+      background-color: #f4a261;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #2a9d8f;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: #2a9d8f;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #21867a;
+    }
+
+    footer {
+      background-color: #264653;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🥦 FreshBasket</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Order Fresh Fruits & Vegetables</h1>
+    <p>Farm-fresh items delivered to your home 🥕🍎🍌</p>
+    <button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+  </section>
+
+  <section class="container" id="order">
+    <h2>Place Your Order</h2>
+    <form id="orderForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3" placeholder="Enter your delivery address" required></textarea>
+
+      <label for="items">Select Items</label>
+      <select id="items" name="items" required>
+        <option value="">--Choose an item--</option>
+        <option>Tomatoes (1kg) - ₹40</option>
+        <option>Carrots (1kg) - ₹50</option>
+        <option>Apples (1kg) - ₹120</option>
+        <option>Bananas (1 dozen) - ₹60</option>
+        <option>Spinach (1 bunch) - ₹25</option>
+      </select>
+
+      <label for="message">Additional Message</label>
+      <textarea id="message" name="message" rows="3" placeholder="Anything else?"></textarea>
+
+      <button type="submit">Submit Order</button>
+    </form>
+  </section>
+
+  <footer id="contact">
+    <p>📞 +91 9477971787 | 📧 keshrinaman11@gmail.com</p>
+    <p>© 2025 FreshBasket | Made with ❤️ using HTML, CSS & JS</p>
+  </footer>
+
+  <script>
+    (function() {
+      emailjs.init('XiSyVEb2fL2EaAB1J'); // 👈 Replace with your EmailJS Public Key
+    })();
+
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      emailjs.send("service_dmskrtk", "r2iufud", {
+        from_name: document.getElementById("name").value,
+        from_email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        items: document.getElementById("items").value,
+        message: document.getElementById("message").value,
+        date: new Date().toLocaleString()
+      })
+      .then(function() {
+        alert("✅ Order sent successfully! We'll contact you soon.");
+        document.getElementById("orderForm").reset();
+      }, function(error) {
+        alert("❌ Failed to send order. Please try again!");
+        console.log(error);
+      });
+    });
+  </script>
+</body>
+</html>
